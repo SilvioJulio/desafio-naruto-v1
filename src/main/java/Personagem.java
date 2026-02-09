@@ -1,58 +1,35 @@
-public class Personagem {
+import java.util.HashMap;
+import java.util.Map;
 
+
+public abstract class Personagem implements NinjaInterface {
     private String nome;
-    private int idade;
-    private String aldeia;
-    private String[] jutsus;
+    private Map<String, Integer> jutsus;
     private int chakra;
+    private int vida;
 
-    public Personagem(String nome, int idade, String aldeia, String[] jutsus, int chakra) {
-        this.nome = ValidadorPersonagem.ValidadorNomePersonagem(nome,"nome");
-        this.idade  = ValidadorPersonagem.ValidarIdadePerspnagem(idade, "idade");
-        this.aldeia = aldeia;
+    public Personagem(String nome, Map<String, Integer> jutsus, int chakra, int vida) {
+        this.nome = nome;
         this.jutsus = jutsus;
         this.chakra = chakra;
-
-
+        this.vida = vida;
     }
 
-    public String setNome(String nome) {
-        return this.nome;
+    // Método solicitado: Adicionar novo jutsu ao Map
+    public void adicionarJutsu(String nome, int dano) {
+        this.jutsus.put(nome, dano);
     }
 
-    public String getNome() {
-        return this.nome;
-    }
+    // Setters corrigidos para VOID (atribuição)
+    public void setNome(String nome) { this.nome = nome; }
+    public String getNome() { return this.nome; }
 
-    public int setIdade(int idade) {
-        return this.idade;
-    }
+    public void setChakra(int chakra) { this.chakra = chakra; }
+    public int getChakra() { return this.chakra; }
 
-    public int getIdade() {
-        return this.idade;
-    }
+    public void setVida(int vida) { this.vida = Math.max(0, vida); }
+    public int getVida() { return this.vida; }
 
-    public String setAldeia(String aldeia) {
-        return this.aldeia;
-    }
+    public Map<String, Integer> getJutsus() { return jutsus; }
 
-    public String getAldeia() {
-        return this.aldeia;
-    }
-
-    public String[] setJutsus(String[] jutsus) {
-        return this.jutsus;
-    }
-
-    public String[] getJutsus() {
-        return this.jutsus;
-    }
-
-    public int setChakra(int chakra) {
-        return this.chakra;
-    }
-
-    public int getChakra() {
-        return this.chakra;
-    }
 }

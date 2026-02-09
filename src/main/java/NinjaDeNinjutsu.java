@@ -1,8 +1,10 @@
+import java.util.Map;
 
-public class NinjaDeNinjutsu extends Personagem implements Ninja{
+public class NinjaDeNinjutsu extends Personagem implements NinjaInterface{
 
-    public NinjaDeNinjutsu(String nome, int idade, String aldeia, String[] jutsus, int chakra) {
-        super(nome, idade, aldeia, jutsus, chakra);
+
+    public NinjaDeNinjutsu(String nome, Map<String, Integer> jutsus, int chakra, int vida) {
+        super(nome, jutsus, chakra, vida);
     }
 
     @Override
