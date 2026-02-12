@@ -1,58 +1,38 @@
-public class Personagem {
+import java.util.HashMap;
+import java.util.Map;
 
+
+public abstract class Personagem implements NinjaInterface {
     private String nome;
-    private int idade;
-    private String aldeia;
-    private String[] jutsus;
+    private Map<String, Jutsu> jutsus = new HashMap<>();
     private int chakra;
+    private int vida;
 
-    public Personagem(String nome, int idade, String aldeia, String[] jutsus, int chakra) {
-        this.nome = ValidadorPersonagem.ValidadorNomePersonagem(nome,"nome");
-        this.idade  = ValidadorPersonagem.ValidarIdadePerspnagem(idade, "idade");
-        this.aldeia = aldeia;
-        this.jutsus = jutsus;
-        this.chakra = chakra;
-
-
+    public Personagem(String nome, Map<String, Jutsu> jutsus, int chakra, int vida) {
+        this.nome = ValidadorPersonagem.validarNome(nome, "nome");
+        this.chakra = ValidadorPersonagem.validarChakra(chakra);
+        this.vida = ValidadorPersonagem.validarVida(vida);
+        this.jutsus = ValidadorPersonagem.validarMapaJutsus(jutsus, 100);
     }
 
-    public String setNome(String nome) {
-        return this.nome;
+
+   // Construtor alternativo para compatibilidade com os testes antigos
+    public Personagem(String nome, int chakra, int vida) {
+        this(nome, new HashMap<>(), chakra, vida); // Chama o construtor acima passando um mapa vazio
     }
 
-    public String getNome() {
-        return this.nome;
+
+    // Método para adicionar Jutsu usando a nova classe
+    public void adicionarJutsu(String nome, Jutsu jutsu) {
+        this.jutsus.put(nome, jutsu);
     }
 
-    public int setIdade(int idade) {
-        return this.idade;
-    }
+    // Getters e Setters
+    public String getNome() { return nome; }
+    public int getChakra() { return chakra; }
+    public void setChakra(int chakra) { this.chakra = Math.max(0, chakra); }
+    public int getVida() { return vida; }
+    public void setVida(int vida) { this.vida = Math.max(0, vida); }
+    public Map<String, Jutsu> getJutsus() { return jutsus; }
 
-    public int getIdade() {
-        return this.idade;
-    }
-
-    public String setAldeia(String aldeia) {
-        return this.aldeia;
-    }
-
-    public String getAldeia() {
-        return this.aldeia;
-    }
-
-    public String[] setJutsus(String[] jutsus) {
-        return this.jutsus;
-    }
-
-    public String[] getJutsus() {
-        return this.jutsus;
-    }
-
-    public int setChakra(int chakra) {
-        return this.chakra;
-    }
-
-    public int getChakra() {
-        return this.chakra;
-    }
 }

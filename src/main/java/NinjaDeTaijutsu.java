@@ -1,18 +1,31 @@
+import java.util.Random;
 
+public class NinjaDeTaijutsu extends Personagem {
 
-public class NinjaDeTaijutsu extends Personagem implements Ninja {
-
-    public NinjaDeTaijutsu(String nome, int idade, String aldeia, String[] jutsus, int chakra) {
-        super(nome, idade, aldeia, jutsus, chakra);
+    public NinjaDeTaijutsu(String nome, int chakra, int vida) {
+        super(nome, chakra, vida);
     }
 
     @Override
-    public void usarJutsu() {
-        System.out.println("Aplicando o um um golpe de Taijutsu ");
+    public void usarJutsu(String nomeJutsu, Personagem inimigo) {
+        if (getChakra() >= 10 && getVida() > 0) {
+            System.out.println(getNome() + " usa Taijutsu: " + nomeJutsu + "!");
+            setChakra(getChakra() - 10); // Perde chakra ao usar
+
+            if (!inimigo.desviar()) {
+                int dano = getJutsus().getOrDefault(nomeJutsu, new Jutsu(70,80)).getDano();
+                inimigo.setVida(inimigo.getVida() - dano);
+                System.out.println("Dano causado: " + dano);
+            }
+        } else {
+            System.out.println(getNome() + " não pode mais atacar (sem chakra ou vida)!");
+        }
     }
 
     @Override
-    public void desaviar() {
-        System.out.println("desviou  do ataqur usando o Taijutsu");
+    public boolean desviar() {
+        boolean sucesso = new Random().nextBoolean();
+        if (sucesso) System.out.println(getNome() + " desviou com agilidade!");
+        return sucesso;
     }
 }
