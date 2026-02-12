@@ -1,52 +1,51 @@
-## Desafio Naruto V1
+# 🍥 Desafio Naruto V1 - Academia DB
 
+Projeto desenvolvido em **Java 21** focado nos fundamentos de **Programação Orientada a Objetos (POO)**. O sistema simula o gerenciamento de personagens e técnicas do universo Naruto, aplicando conceitos de herança, polimorfismo, interfaces e validações rigorosas de dados.
 
+### 🏗️ Arquitetura de Classes e Lógica
 
-## 🍥 Desafio Naruto V1 - Academia DB
+O projeto demonstra a extensibilidade do código através de uma hierarquia clara:
 
-Projeto desenvolvido em **Java 21** focado nos fundamentos de **Programação Orientada a Objetos (POO)**. O sistema simula o gerenciamento de personagens e técnicas do universo Naruto, aplicando conceitos de herança, polimorfismo e interfaces.
+*   **`Personagem` (Classe Abstrata)**: Define o esqueleto essencial. Utiliza a interface `Map<String, Jutsu>` para gerenciar habilidades, garantindo que cada personagem possua um arsenal único com danos específicos.
+*   **`NinjaInterface`**: Define o contrato obrigatório para as ações `usarJutsu()` e `desviar()`, padronizando o comportamento de combate.
+*   **Especializações**:
+    *   `NinjaDeGenjutsu`: Foco em ilusão.
+    *   `NinjaDeNinjutsu`: Manipulação elementar.
+    *   `NinjaDeTaijutsu`: Combate físico e força bruta.
 
-### 🏗️ Estrutura de Classes (Arquitetura POO)
+### 🛡️ Integridade de Dados (ValidadorPersonagem)
 
-O projeto está organizado para demonstrar a extensibilidade do código:
+Implementamos uma camada de proteção robusta na classe `ValidadorPersonagem` para garantir que nenhum objeto seja instanciado em estado inválido (**Fail-Fast**):
 
-*   **`Personagem`**: Classe base (Abstrata) que define os atributos essenciais de qualquer indivíduo.
-*   **`Ninja` (Interface)**: Define o contrato de habilidades que todo ninja deve implementar.
-*   **Especializações de Classe**:
-    *   `NinjaDeGenjutsu`: Implementações focadas em técnicas de ilusão.
-    *   `NinjaDeNinjutsu`: Focado em manipulação elementar e jutsus clássicos.
-    *   `NinjaDeTaijutsu`: Especialista em combate físico e força bruta.
-*   **`ValidadorPersonagem`**: Lógica de negócio isolada para garantir a integridade dos dados dos personagens.
-*   **`App`**: Classe principal com o método `main` para execução da lógica do programa.
+*   **Validação de Identidade**: Nomes não podem ser nulos ou vazios.
+*   **Gestão de Recursos**: Validação de `chakra` e `vida` para impedir valores negativos no nascimento do personagem.
+*   **Controle de Jutsus**: O `Map` de jutsus é validado quanto ao limite máximo de entradas e integridade do objeto `Jutsu` (nome e dano).
 
 ### 🧪 Qualidade de Código e Testes
 
-A validação das regras de negócio e da hierarquia de classes é garantida através de testes automatizados:
+A integridade das regras de negócio é garantida via:
 *   **`PersonagemTest`**: Suite de testes unitários utilizando **JUnit 5**.
-*   Para rodar os testes via terminal:
+*   **Execução**:
     ```bash
     mvn test
     ```
 
-### 🛡️ Segurança e Dependências
+### 🔐 Segurança e Dependências
 
-### Vulnerabilidade CVE-2025-22235
-Embora o arquivo `pom.xml` contenha a dependência `springdoc-openapi`, este projeto **não está vulnerável** à falha de segurança **CVE-2025-22235 (CVSS 7.3)**.
-- **Motivo:** A vulnerabilidade afeta especificamente o *Spring Boot Actuator* em ambientes web. Como este projeto é puramente **POO/Console** e não inicializa um servidor web ou o motor do Spring, a brecha não pode ser explorada.
+#### Vulnerabilidade CVE-2025-22235
+Este projeto utiliza a dependência `springdoc-openapi`, mas **não está vulnerável** à falha **CVE-2025-22235**.
+- **Análise:** A falha exige o *Spring Boot Actuator* em ambiente web ativo. Como este é um projeto de **POO/Console**, a superfície de ataque é inexistente.
 
-### Nota sobre o Swagger
-A dependência do Swagger está presente, mas por se tratar de um projeto de **POO Pura**, a interface gráfica (`swagger-ui`) não é inicializada automaticamente. Para visualização completa, seria necessário integrar o projeto ao framework **Spring Boot**.
+### 🚀 Como Executar
 
-### Como Executar
-
-1.  **Compilar o projeto:**
+1.  **Compilar:**
     ```bash
     mvn clean compile
     ```
-2.  **Rodar a aplicação:**
+2.  **Executar App:**
     ```bash
     mvn exec:java -Dexec.mainClass="com.academiadb.App"
     ```
 
 ---
-*Este projeto faz parte do desafio da Academia DB.*
+*Este projeto faz parte do desafio técnico da Academia DB.*

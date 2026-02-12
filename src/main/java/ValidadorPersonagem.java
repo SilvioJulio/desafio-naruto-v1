@@ -1,105 +1,57 @@
-import java.util.Collections;
-import java.util.LinkedHashMap;
-import java.util.Map;
+import java.util.*;
 
 public class ValidadorPersonagem {
 
-    public static String ValidadorNomePersonagem(String nome, String campo) {
-        if (nome == null || nome.isEmpty()) {
-            throw new RuntimeException("O cmapo:" + campo + " é obrigartório e não pode está vazio");
+    public static String validarNome(String nome, String campo) {
+        if (nome == null || nome.trim().isEmpty()) {
+            throw new IllegalArgumentException("O campo " + campo + " é obrigatório.");
         }
-        return nome;
+        return nome.trim();
     }
 
-    public static int ValidarIdadePersonagem(int idade, String campo) {
-        if (idade < 0 || idade >= 125) {
-            throw new
-                    IllegalArgumentException(
-                    "O campo \"" + campo + "\" não pode ser menor que 0 nem maior ou igual a 125"
-            );
-        }
+    public static void validarNovoJutsu(String nome, Jutsu jutsu, int totalAtual, int maxEntradas) {
+        if (nome == null || nome.trim().isEmpty())
+            throw new IllegalArgumentException("Nome do jutsu não pode ser vazio.");
+        if (jutsu == null)
+            throw new IllegalArgumentException("O objeto Jutsu não pode ser nulo.");
+        if (totalAtual >= maxEntradas)
+            throw new IllegalArgumentException("Limite de " + maxEntradas + " jutsus atingido.");
 
-        return idade;
+        // Validação de regras de negócio do Jutsu (ex: dano não negativo)
+        if (jutsu.getDano() < 0 || jutsu.getDano() > 100) {
+            throw new IllegalArgumentException("Dano do jutsu deve estar entre 0 e 100.");
+        }
+    }
+    public static int validarChakra(int chakra) {
+        if (chakra < 0) {
+            throw new IllegalArgumentException("O chakra inicial não pode ser negativo.");
+        }
+        return chakra;
     }
 
-    public static Map<String, Integer> ValidarJutsusPersonagem(
-            Map<String, Integer> jutsus,
-            String campo,
-            int maxNome,
-            int maxNivel,
-            int maxEntradas) {
-
-        final String nomeCampo = (campo == null || campo.isBlank()) ? "jutsus" : campo;
-
-        if (jutsus == null || jutsus.isEmpty()) {
-            return Collections.unmodifiableMap(new LinkedHashMap<>());
+    public static int validarVida(int vida) {
+        if (vida <= 0) {
+            throw new IllegalArgumentException("A vida inicial deve ser maior que zero.");
         }
-
-        if (maxEntradas >= 0 && jutsus.size() > maxEntradas) {
-            throw new IllegalArgumentException(
-                    String.format("O campo \"%s\" suporta no máximo %d jutsu(s). Recebidos: %d.",
-                            nomeCampo, maxEntradas, jutsus.size())
-            );
-        }
-
-        Map<String, Integer> out = new LinkedHashMap<>();
-        for (Map.Entry<String, Integer> e : jutsus.entrySet()) {
-            String key = e.getKey();
-            Integer nivel = e.getValue();
-
-            if (key == null) {
-                throw new IllegalArgumentException("O campo \"" + nomeCampo + "\" possui jutsu com nome nulo.");
-            }
-
-            String nomeJutsu = key.trim();
-            if (nomeJutsu.isEmpty()) {
-                throw new IllegalArgumentException("O campo \"" + nomeCampo + "\" possui jutsu com nome vazio.");
-            }
-
-            if (maxNome > 0 && nomeJutsu.length() > maxNome) {
-                throw new IllegalArgumentException(
-                        String.format("O campo \"%s\": nome de jutsu \"%s\" excede %d caracteres.",
-                                nomeCampo, nomeJutsu, maxNome)
-                );
-            }
-
-            if (nivel == null) {
-                throw new IllegalArgumentException(
-                        String.format("O campo \"%s\": nível do jutsu \"%s\" não pode ser nulo.",
-                                nomeCampo, nomeJutsu)
-                );
-            }
-
-            if (nivel < 0) {
-                throw new IllegalArgumentException(
-                        String.format("O campo \"%s\": nível do jutsu \"%s\" não pode ser negativo.",
-                                nomeCampo, nomeJutsu)
-                );
-            }
-
-            if (maxNivel >= 0 && nivel > maxNivel) {
-                throw new IllegalArgumentException(
-                        String.format("O campo \"%s\": nível do jutsu \"%s\" não pode exceder %d.",
-                                nomeCampo, nomeJutsu, maxNivel)
-                );
-            }
-
-
-            out.put(nomeJutsu, nivel);
-        }
-
-        return Collections.unmodifiableMap(out);
+        return vida;
     }
+    public static Map<String, Jutsu> validarMapaJutsus(Map<String, Jutsu> jutsus, int maxEntradas) {
+        // O teste espera uma exceção aqui, então não podemos retornar um mapa vazio
+        if (jutsus == null) {
+            throw new IllegalArgumentException("O mapa de jutsus não pode ser nulo.");
+        }
 
+        if (jutsus.size() > maxEntradas) {
+            throw new IllegalArgumentException("O mapa excede o limite de " + maxEntradas + " jutsus.");
+        }
 
-    public static Map<String, Integer> ValidarJutsusPersonagem(Map<String, Integer> jutsus, String campo) {
-        return ValidarJutsusPersonagem(jutsus, campo, 60, 100, 100);
-    }
+        // Valida cada item se o mapa não estiver vazio
+        for (Map.Entry<String, Jutsu> entry : jutsus.entrySet()) {
+            validarNovoJutsu(entry.getKey(), entry.getValue(), 0, maxEntradas + 1);
+        }
 
-
-    private static String capitalize(String s) {
-        if (s == null || s.isEmpty()) return s;
-        return s.substring(0, 1).toUpperCase() + s.substring(1);
+        return new HashMap<>(jutsus);
     }
 
 }
+
